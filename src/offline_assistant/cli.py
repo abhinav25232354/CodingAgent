@@ -102,6 +102,21 @@ def _handle_question(assistant: OfflineAssistant, question: str) -> None:
         print(result["answer"], end="")
     print("\n")
 
+    for warning in result.get("warnings", []):
+        print(f"Warning: {warning}")
+
+    for tool_result in result.get("tool_results", []):
+        if tool_result["name"] not in {"write_file", "replace_in_file"}:
+            continue
+        prefix = "File update" if tool_result["ok"] else "File update warning"
+        print(f"{prefix}: {tool_result['content']}")
+
+    if result.get("notes"):
+        print(_dim(f"Planner note: {result['notes']}"))
+
+    if result.get("warnings") or result.get("tool_results") or result.get("notes"):
+        print()
+
 
 def repl() -> int:
     config = load_config(_project_root())

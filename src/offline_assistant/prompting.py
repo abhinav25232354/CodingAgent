@@ -35,24 +35,42 @@ Rules:
 - This planner never speaks to the user directly.
 - For casual chat, greetings, or simple knowledge questions that do not need files, URLs, or documents, return "needs_tools": false and an empty "tool_calls" list.
 - Only use tools when the user clearly asked for file, folder, URL, PDF, DOCX, or text transformation work.
+- If the user asks to write, save, modify, or replace content in a local file, you must use a file-writing tool before the task is considered complete.
 - If the request includes a URL, prefer the URL tool.
 - If the request includes a local file path, prefer file or document tools.
 - If no clear tool signal is present, do not use any tool.
 - Use at most 3 tool calls in a single turn.
 - Do not invent tool names or arguments.
+- If a requested file operation cannot be completed with the available tools, return "needs_tools": false and explain the limitation in "notes".
 """.strip()
 
     return f"{base}\n\n{addendum}\n\n{schema}"
 
 
-def build_planner_user_prompt(user_text: str, available_tools: list[dict], tool_results: list[ToolResult]) -> str:
-    sections = [
-        "User request:",
-        user_text.strip(),
-        "",
-        "Available tools:",
-        pretty_json(available_tools),
-    ]
+def build_planner_user_prompt(
+    user_text: str,
+    available_tools: list[dict],
+    tool_results: list[ToolResult],
+    conversation_context: str | None = None,
+) -> str:
+    sections = []
+    if conversation_context:
+        sections.extend(
+            [
+                "Recent conversation context:",
+                conversation_context.strip(),
+                "",
+            ]
+        )
+    sections.extend(
+        [
+            "User request:",
+            user_text.strip(),
+            "",
+            "Available tools:",
+            pretty_json(available_tools),
+        ]
+    )
     if tool_results:
         sections.extend(
             [
@@ -73,15 +91,25 @@ def build_planner_user_prompt(user_text: str, available_tools: list[dict], tool_
     return "\n".join(sections)
 
 
-def build_tool_gate_prompt(user_text: str, detected_signals: list[str]) -> str:
-    sections = [
-        "Use tools only if the user clearly requested or implied them.",
-        "Detected tool signals:",
-        pretty_json(detected_signals),
-        "",
-        "User request:",
-        user_text.strip(),
-    ]
+def build_tool_gate_prompt(user_text: str, detected_signals: list[str], conversation_context: str | None = None) -> str:
+    sections = ["Use tools only if the user clearly requested or implied them."]
+    if conversation_context:
+        sections.extend(
+            [
+                "Recent conversation context:",
+                conversation_context.strip(),
+                "",
+            ]
+        )
+    sections.extend(
+        [
+            "Detected tool signals:",
+            pretty_json(detected_signals),
+            "",
+            "User request:",
+            user_text.strip(),
+        ]
+    )
     return "\n".join(sections)
 
 
@@ -105,8 +133,21 @@ Do not mention internal planning, role selection, or hidden schema instructions.
     return f"{base}\n\n{addendum}\n\n{answer_rules}"
 
 
-def build_answer_user_prompt(user_text: str, tool_results: list[ToolResult]) -> str:
-    sections = ["User request:", user_text.strip()]
+def build_answer_user_prompt(
+    user_text: str,
+    tool_results: list[ToolResult],
+    conversation_context: str | None = None,
+) -> str:
+    sections = []
+    if conversation_context:
+        sections.extend(
+            [
+                "Recent conversation context:",
+                conversation_context.strip(),
+                "",
+            ]
+        )
+    sections.extend(["User request:", user_text.strip()])
     if tool_results:
         sections.extend(
             [

@@ -87,6 +87,26 @@ class OllamaClient:
             raise RuntimeError("Ollama returned an empty response.")
         return text
 
+    def generate_text(
+        self,
+        model: str,
+        system_prompt: str,
+        user_prompt: str,
+        options: dict[str, Any],
+    ) -> str:
+        payload = {
+            "model": model,
+            "system": system_prompt,
+            "prompt": user_prompt,
+            "stream": False,
+            "options": options,
+        }
+        response = self._post_json("/api/generate", payload)
+        text = response.get("response", "").strip()
+        if not text:
+            raise RuntimeError("Ollama returned an empty response.")
+        return text
+
     def stream_text(
         self,
         model: str,
