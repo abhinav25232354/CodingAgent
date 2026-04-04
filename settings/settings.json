@@ -1,0 +1,101 @@
+{
+  "assistant": {
+    "name": "LocalForge",
+    "max_turns": 8,
+    "stream": false,
+    "temperature": 0.2,
+    "context_window_chars": 24000,
+    "backup_on_write": true
+  },
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "discover_models_on_start": true,
+    "prefer_api_for_discovery": true,
+    "api_timeout_seconds": 180
+  },
+  "model_selection": {
+    "mode": "fixed",
+    "active_model": "llama3.2:1b",
+    "allow_multi_model_fallback": false,
+    "default_role": "general"
+  },
+  "models": {
+    "general": "",
+    "coding": "",
+    "reasoning": "",
+    "summary": "",
+    "vision": "",
+    "classifier": ""
+  },
+  "routing_rules": {
+    "coding_keywords": [
+      "code",
+      "python",
+      "bug",
+      "refactor",
+      "function",
+      "class",
+      "stack trace",
+      "exception",
+      "repository",
+      "script",
+      "file"
+    ],
+    "summary_keywords": [
+      "summarize",
+      "summary",
+      "shorten",
+      "compress",
+      "overview",
+      "tl;dr"
+    ],
+    "document_keywords": [
+      "pdf",
+      "document",
+      "extract",
+      "rewrite",
+      "docx",
+      "report",
+      "transcript"
+    ],
+    "reasoning_keywords": [
+      "compare",
+      "strategy",
+      "plan",
+      "tradeoff",
+      "architecture",
+      "why",
+      "analyze"
+    ]
+  },
+  "permissions": {
+    "read_roots": [
+      "."
+    ],
+    "write_roots": [
+      "."
+    ],
+    "deny_patterns": [
+      ".git/",
+      ".venv/",
+      "__pycache__/"
+    ],
+    "max_file_read_bytes": 1048576,
+    "max_directory_items": 500
+  },
+  "tool_policy": {
+    "allow_directory_listing": true,
+    "allow_file_read": true,
+    "allow_file_write": true,
+    "allow_file_replace": true,
+    "allow_pdf_extraction": true,
+    "allow_docx_extraction": true,
+    "allow_summarization": true,
+    "allow_url_fetch": true
+  },
+  "generation": {
+    "num_predict": 2048,
+    "top_p": 0.9,
+    "repeat_penalty": 1.05
+  }
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offline-ollama-assistant"
+version = "0.1.0"
+description = "A fully offline Python assistant powered by local Ollama models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+docs = [
+  "pypdf>=4.2.0",
+  "python-docx>=1.1.0",
+]
+
+[project.scripts]
+offline-assistant = "offline_assistant.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

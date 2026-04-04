@@ -1,0 +1,5 @@
+show models
+ask read README.md and tell me how the assistant routes requests
+ask summarize examples/tasks.md
+ask create src/demo.py with a hello world function and docstring
+exit
