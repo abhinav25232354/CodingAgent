@@ -1,14 +1,14 @@
 # Offline Ollama Assistant
 
-`offline-ollama-assistant` is a fully offline Python project that turns your local Ollama models into a configurable coding assistant and general-purpose AI tool.
+`offline-ollama-assistant` is a simple tool that uses Ollama models on your computer to help you with coding and other tasks. Everything runs offline on your machine.
 
 ## What It Can Do
 
-- Discover local Ollama models automatically.
-- Route prompts to different model roles using JSON settings.
-- Read, summarize, and edit local files with built-in guardrails.
-- Extract text from PDF and DOCX files when optional dependencies are installed.
-- Keep prompts, model selection, permissions, and routing rules in simple config files.
+- Find all your Ollama models automatically.
+- Use different models for different tasks through simple settings files.
+- Read, summarize, and edit files safely on your computer.
+- Pull text from PDF and DOCX files (if you install extra packages).
+- Save all your settings in easy-to-edit config files.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ Before you start, make sure you have:
 - [Ollama](https://ollama.com/) installed and running locally
 - At least one Ollama model pulled on your machine
 
-Example model install:
+Example - Get a model:
 
 ```bash
 ollama pull llama3.2:1b
@@ -71,9 +71,9 @@ Install with document support for PDF and DOCX:
 pip install -e .[docs]
 ```
 
-### 4. Confirm your local model is available
+### 4. Check that your model is downloaded
 
-If you have not already downloaded a model, pull one now:
+If you don't have a model yet, get one now:
 
 ```bash
 ollama pull llama3.2:1b
@@ -85,14 +85,14 @@ Then verify:
 ollama list
 ```
 
-### 5. Review the configuration
+### 5. Check your settings
 
-Open `settings/settings.json` and check these values:
+Open `settings/settings.json` and look at these:
 
-- `ollama.base_url`: should usually stay as `http://127.0.0.1:11434`
-- `model_selection.active_model`: set this to a model you already pulled
-- `permissions.read_roots`: directories the assistant can read
-- `permissions.write_roots`: directories the assistant can modify
+- `ollama.base_url`: usually stays as `http://127.0.0.1:11434`
+- `model_selection.active_model`: use a model you already have
+- `permissions.read_roots`: folders the assistant can read
+- `permissions.write_roots`: folders the assistant can edit
 
 Default example:
 
@@ -119,13 +119,13 @@ or:
 offline-assistant
 ```
 
-## Create Your Own Coding Environment
+## Make Your Own Coding Helper
 
-If you want to use this project as your own local coding assistant setup, use this flow:
+If you want to use this tool as your personal coding assistant, follow these steps:
 
-### 1. Create a dedicated workspace
+### 1. Make a workspace folder
 
-Make a folder for the projects you want the assistant to work with.
+Create a folder where you keep your coding projects.
 
 Example:
 
@@ -136,52 +136,52 @@ DevWorkspace/
 |-- my-project-2/
 ```
 
-### 2. Decide what the assistant can access
+### 2. Choose what the assistant can see and edit
 
 In `settings/settings.json`, update:
 
-- `read_roots` to include folders the assistant may inspect
-- `write_roots` to include folders the assistant may edit
+- `read_roots` - folders the assistant can read
+- `write_roots` - folders the assistant can edit
 
-If you want the assistant to work only inside this repository, keep both as `"."`.
+If you only want it to work here, use `"."` for both.
 
-If you want it to help inside another local project, point those settings to that project folder.
+To help with another project, point these settings to that project's folder.
 
-### 3. Pick a model for your use case
+### 3. Pick a model
 
-Suggested starting point:
+Good choices to start:
 
-- Small local setup: `llama3.2:1b`
-- Stronger coding help: choose a larger coding-capable Ollama model you already have installed
+- For basic tasks: `llama3.2:1b`
+- For better coding: use a larger model if you have one
 
-Set the chosen model in:
+Set it in:
 
 ```text
 settings/settings.json -> model_selection.active_model
 ```
 
-### 4. Adjust prompts and behavior
+### 4. Change prompts and behavior
 
-You can customize:
+You can edit:
 
-- `settings/system_prompts.json` for assistant behavior
-- `settings/settings.json` for routing, permissions, and tool access
+- `settings/system_prompts.json` to change how the assistant talks
+- `settings/settings.json` to change what it can do
 
-This lets you create your own coding environment for:
+Use this to:
 
-- code explanation
-- refactoring help
-- local file editing
-- document summarization
-- offline project assistance
+- Explain code
+- Improve code
+- Edit files
+- Summarize documents
+- Get help offline
 
-### 5. Start the assistant inside the project you want to work on
+### 5. Start the assistant
 
-Activate your virtual environment, make sure Ollama is running, and launch the assistant.
+Turn on your virtual environment, start Ollama, and run the assistant.
 
-## Recommended First-Time Checklist
+## First-Time Setup Checklist
 
-Use this checklist if you are setting up for the first time:
+Follow this if you're new to the project:
 
 1. Install Python `3.10+`
 2. Install Ollama
@@ -226,25 +226,24 @@ Use this checklist if you are setting up for the first time:
     `-- tasks.md
 ```
 
-## Main Configuration Files
+## Important Settings Files
 
 ### `settings/settings.json`
 
-Controls:
+Sets:
 
-- Ollama connection
-- model selection
-- routing rules
-- read/write permissions
-- tool availability
-- generation settings
+- How to connect to Ollama
+- Which model to use
+- Which folders to read and edit
+- What tools are on or off
+- How the model works
 
 ### `settings/system_prompts.json`
 
-Controls the assistant's behavior and system prompt templates.
+Sets how the assistant acts and what it says.
 
-## Notes
+## Quick Notes
 
-- The assistant works even if you only have one local model.
-- Document extraction features need `pip install -e .[docs]`.
-- The project is designed for local, offline usage with Ollama running on your machine.
+- Works great with just one model.
+- To read PDFs and Word files, run `pip install -e .[docs]`.
+- Everything runs on your computer - no internet needed.
