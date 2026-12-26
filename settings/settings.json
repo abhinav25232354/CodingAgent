@@ -15,7 +15,7 @@
   },
   "model_selection": {
     "mode": "fixed",
-    "active_model": "llama3.2:3b",
+    "active_model": "qwen3.5:9b",
     "allow_multi_model_fallback": false,
     "default_role": "general"
   },
