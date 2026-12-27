@@ -7,7 +7,7 @@ from typing import Any
 
 @dataclass(slots=True)
 class AssistantSettings:
-    name: str = "LocalForge"
+    name: str = "dexcode"
     max_turns: int = 8
     stream: bool = False
     temperature: float = 0.2

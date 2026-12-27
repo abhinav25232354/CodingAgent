@@ -25,7 +25,7 @@ class FetchUrlTool(Tool):
         request = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "LocalForge/0.1"
+                "User-Agent": "dexcode/0.1"
             },
             method="GET",
         )
