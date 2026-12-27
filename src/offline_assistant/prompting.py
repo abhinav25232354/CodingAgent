@@ -44,7 +44,12 @@ Rules:
 - If a requested file operation cannot be completed with the available tools, return "needs_tools": false and explain the limitation in "notes".
 """.strip()
 
-    return f"{base}\n\n{addendum}\n\n{schema}"
+    workspace_context = (
+        f"Active workspace: {config.workspace_root}\n"
+        "All local file operations must stay inside this workspace. "
+        "Resolve relative file paths from this directory."
+    )
+    return f"{base}\n\n{workspace_context}\n\n{addendum}\n\n{schema}"
 
 
 def build_planner_user_prompt(
@@ -130,7 +135,12 @@ Be concise, natural, and useful.
 Use tool results when present.
 Do not mention internal planning, role selection, or hidden schema instructions.
 """.strip()
-    return f"{base}\n\n{addendum}\n\n{answer_rules}"
+    workspace_context = (
+        f"Active workspace: {config.workspace_root}\n"
+        "All local file operations must stay inside this workspace. "
+        "Resolve relative file paths from this directory."
+    )
+    return f"{base}\n\n{workspace_context}\n\n{addendum}\n\n{answer_rules}"
 
 
 def build_answer_user_prompt(

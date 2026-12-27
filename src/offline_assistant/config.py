@@ -20,23 +20,28 @@ def _load_json(path: Path) -> dict[str, Any]:
         return json.load(handle)
 
 
-def _resolve_roots(project_root: Path, items: list[str]) -> list[str]:
+def _resolve_roots(workspace_root: Path, items: list[str]) -> list[str]:
     resolved: list[str] = []
     for item in items:
-        resolved.append(str((project_root / item).resolve()) if item == "." else str(Path(item).resolve()))
+        path = Path(item)
+        if not path.is_absolute():
+            path = workspace_root / path
+        resolved.append(str(path.resolve()))
     return resolved
 
 
-def load_config(project_root: Path) -> AppConfig:
-    settings_path = project_root / "settings" / "settings.json"
-    prompts_path = project_root / "settings" / "system_prompts.json"
+def load_config(config_root: Path, workspace_root: Path | None = None) -> AppConfig:
+    config_root = config_root.resolve()
+    workspace_root = (workspace_root or config_root).resolve()
 
+    settings_path = config_root / "settings.json"
+    prompts_path = config_root / "system_prompts.json"
     raw_settings = _load_json(settings_path)
     prompts = _load_json(prompts_path)
 
     permissions = PermissionSettings(**raw_settings["permissions"])
-    permissions.read_roots = _resolve_roots(project_root, permissions.read_roots)
-    permissions.write_roots = _resolve_roots(project_root, permissions.write_roots)
+    permissions.read_roots = _resolve_roots(workspace_root, permissions.read_roots)
+    permissions.write_roots = _resolve_roots(workspace_root, permissions.write_roots)
 
     return AppConfig(
         assistant=AssistantSettings(**raw_settings["assistant"]),
@@ -48,7 +53,8 @@ def load_config(project_root: Path) -> AppConfig:
         tool_policy=ToolPolicy(**raw_settings["tool_policy"]),
         generation=raw_settings["generation"],
         system_prompts=prompts,
-        project_root=project_root.resolve(),
+        config_root=config_root,
+        workspace_root=workspace_root,
     )
 
 
@@ -63,6 +69,7 @@ def config_as_json(config: AppConfig) -> str:
         "tool_policy": asdict(config.tool_policy),
         "generation": config.generation,
         "system_prompts": config.system_prompts,
-        "project_root": str(config.project_root),
+        "config_root": str(config.config_root),
+        "workspace_root": str(config.workspace_root),
     }
     return json.dumps(payload, indent=2)

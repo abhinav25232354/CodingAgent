@@ -63,7 +63,8 @@ class AppConfig:
     tool_policy: ToolPolicy
     generation: dict[str, Any]
     system_prompts: dict[str, str]
-    project_root: Path
+    config_root: Path
+    workspace_root: Path
 
 
 @dataclass(slots=True)

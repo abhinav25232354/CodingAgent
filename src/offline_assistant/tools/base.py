@@ -21,9 +21,11 @@ class Tool(ABC):
     def _resolve_path(self, raw_path: str) -> Path:
         path = Path(raw_path)
         if not path.is_absolute():
-            path = (self.config.project_root / path).resolve()
+            path = (self.config.workspace_root / path).resolve()
         else:
             path = path.resolve()
+        if not self._check_root(path, [str(self.config.workspace_root)]):
+            raise PermissionError(f"Path is outside the active workspace: {path}")
         return path
 
     def _is_denied(self, path: Path) -> bool:

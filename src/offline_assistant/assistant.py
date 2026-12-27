@@ -561,6 +561,8 @@ class OfflineAssistant:
             system_prompt = "\n".join(
                 [
                     "You generate Python source files for a local coding assistant.",
+                    f"Active workspace: {self.config.workspace_root}",
+                    "All local file operations must stay inside this workspace.",
                     "Return only valid Python code.",
                     "Do not add markdown fences.",
                     "Do not explain the code.",
@@ -572,6 +574,8 @@ class OfflineAssistant:
             system_prompt = "\n".join(
                 [
                     "You generate file contents for a local coding assistant.",
+                    f"Active workspace: {self.config.workspace_root}",
+                    "All local file operations must stay inside this workspace.",
                     "Return plain text only.",
                     "Do not add markdown fences.",
                     "Do not explain what you changed.",

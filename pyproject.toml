@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "offline-ollama-assistant"
+name = "dexcode"
 version = "0.1.0"
 description = "A fully offline Python assistant powered by local Ollama models."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   { name = "OpenAI Codex" }
 ]
@@ -19,8 +20,12 @@ docs = [
   "pypdf>=4.2.0",
   "python-docx>=1.1.0",
 ]
+installer = [
+  "pyinstaller>=6.0",
+]
 
 [project.scripts]
+dexcode = "offline_assistant.cli:main"
 offline-assistant = "offline_assistant.cli:main"
 
 [tool.setuptools]
@@ -28,3 +33,6 @@ package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+offline_assistant = ["resources/*.json"]
