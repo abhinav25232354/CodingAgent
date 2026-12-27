@@ -3,7 +3,7 @@
     "name": "dexcode",
     "max_turns": 8,
     "stream": true,
-    "temperature": 0.2,
+    "temperature": 0.6,
     "context_window_chars": 24000,
     "backup_on_write": true
   },
