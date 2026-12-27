@@ -33,11 +33,20 @@ class ModelSelectionSettings:
 
 @dataclass(slots=True)
 class PermissionSettings:
+    mode: str = "manual"
     read_roots: list[str] = field(default_factory=lambda: ["."])
     write_roots: list[str] = field(default_factory=lambda: ["."])
     deny_patterns: list[str] = field(default_factory=list)
     max_file_read_bytes: int = 1_048_576
     max_directory_items: int = 500
+    terminal_timeout_seconds: int = 120
+
+
+@dataclass(slots=True)
+class UISettings:
+    theme: str = "blue"
+    animations: bool = True
+    verbosity: str = "normal"
 
 
 @dataclass(slots=True)
@@ -60,6 +69,7 @@ class AppConfig:
     models: dict[str, str]
     routing_rules: dict[str, list[str]]
     permissions: PermissionSettings
+    ui: UISettings
     tool_policy: ToolPolicy
     generation: dict[str, Any]
     system_prompts: dict[str, str]

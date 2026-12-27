@@ -3,11 +3,16 @@ from __future__ import annotations
 import io
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import Mock, patch
 from pathlib import Path
 
-from offline_assistant.cli import _config_root, _print_startup, _workspace_root
+from offline_assistant.cli import (
+    _config_root,
+    _print_startup,
+    _workspace_root,
+    main as cli_main,
+)
 from offline_assistant.config import load_config
 from offline_assistant.models import InstalledModel
 from offline_assistant.prompting import build_answer_system_prompt, build_planner_system_prompt
@@ -79,6 +84,28 @@ class WorkspaceTests(unittest.TestCase):
         self.assertTrue(ready)
         self.assertIn("Selected model: qwen3.5:9b", output.getvalue())
         self.assertIn("Ollama: connected", output.getvalue())
+
+    def test_installer_check_can_suppress_duplicate_startup_banner(self) -> None:
+        assistant = Mock()
+        assistant.refresh_models.side_effect = ConnectionError("offline")
+        output = io.StringIO()
+        errors = io.StringIO()
+
+        with (
+            patch("offline_assistant.cli.sys.argv", ["dexcode", "--check"]),
+            patch.dict("os.environ", {"DEXCODE_NO_BANNER": "1"}),
+            patch("offline_assistant.cli._config_root", return_value=self.config.config_root),
+            patch("offline_assistant.cli.load_config", return_value=self.config),
+            patch("offline_assistant.cli.OfflineAssistant", return_value=assistant),
+            redirect_stdout(output),
+            redirect_stderr(errors),
+        ):
+            result = cli_main()
+
+        self.assertEqual(result, 1)
+        self.assertNotIn("Developed by Abhinav", output.getvalue())
+        self.assertIn("Ollama: unavailable", output.getvalue())
+        self.assertIn("not responding", output.getvalue())
 
     def test_config_directory_can_be_overridden_by_installer(self) -> None:
         with patch.dict("os.environ", {"DEXCODE_CONFIG_DIR": str(self.config.config_root)}):

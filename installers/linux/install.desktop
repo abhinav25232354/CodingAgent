@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=DexCode Installer
+Comment=Install DexCode for the current Linux user
+Exec=bash -c "uri=\$1; uri=\${uri#file://}; printf -v path '%%b' \"\${uri//%%/\\\\x}\"; exec bash \"\$(dirname \"\$path\")/install.sh\"" dexcode-installer %k
+Terminal=true
+Categories=Development;

@@ -69,6 +69,7 @@
     ]
   },
   "permissions": {
+    "mode": "manual",
     "read_roots": [
       "."
     ],
@@ -81,7 +82,13 @@
       "__pycache__/"
     ],
     "max_file_read_bytes": 1048576,
-    "max_directory_items": 500
+    "max_directory_items": 500,
+    "terminal_timeout_seconds": 120
+  },
+  "ui": {
+    "theme": "blue",
+    "animations": true,
+    "verbosity": "normal"
   },
   "tool_policy": {
     "allow_directory_listing": true,

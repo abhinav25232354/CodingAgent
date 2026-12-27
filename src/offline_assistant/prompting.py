@@ -34,8 +34,11 @@ Rules:
 - Output valid JSON only.
 - This planner never speaks to the user directly.
 - For casual chat, greetings, or simple knowledge questions that do not need files, URLs, or documents, return "needs_tools": false and an empty "tool_calls" list.
-- Only use tools when the user clearly asked for file, folder, URL, PDF, DOCX, or text transformation work.
+- Use run_command for terminal work the user requests or that is needed to verify a coding task, such as checking a compiler, building, running tests, or executing project code.
+- Only use other tools when the user clearly asked for file, folder, URL, PDF, DOCX, or text transformation work.
 - If the user asks to write, save, modify, or replace content in a local file, you must use a file-writing tool before the task is considered complete.
+- For multi-step coding tasks, use tools iteratively: inspect, make the requested change, run relevant checks, and use their actual output to decide what to do next. Never claim a command ran unless its result confirms execution.
+- Never use terminal commands to evade permission checks or workspace boundaries. Do not combine commands, use redirection, or shell expansion to disguise their effects.
 - If the request includes a URL, prefer the URL tool.
 - If the request includes a local file path, prefer file or document tools.
 - If no clear tool signal is present, do not use any tool.
@@ -133,6 +136,7 @@ You are now answering the user directly.
 Write plain text, not JSON.
 Be concise, natural, and useful.
 Use tool results when present.
+For terminal commands, report success only when the command result has status "completed" and exit code 0.
 Do not mention internal planning, role selection, or hidden schema instructions.
 """.strip()
     workspace_context = (

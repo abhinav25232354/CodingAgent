@@ -35,9 +35,13 @@ mkdir -p "$project_root/build/pyinstaller/work" "$project_root/dist"
     --workpath "$project_root/build/pyinstaller/work" \
     --distpath "$project_root/dist" \
     --add-data "$project_root/src/offline_assistant/resources:offline_assistant/resources" \
+    --collect-all prompt_toolkit \
+    --collect-all wcwidth \
     --collect-all pypdf \
     --collect-all docx \
     "$project_root/main.py"
+
+"$project_root/dist/dexcode" --version
 
 echo "Built: $project_root/dist/dexcode"
 echo "Include this executable with installers/linux/install.sh for a Python-free install."

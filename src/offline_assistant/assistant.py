@@ -23,10 +23,10 @@ from .utils import trim_text
 class OfflineAssistant:
     _URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
     _PATH_RE = re.compile(
-        r"([A-Za-z]:\\[^\s]+|\.{0,2}[\\/][^\s]+|[^\s]+\.(py|txt|md|json|pdf|docx|csv|yaml|yml|toml))",
+        r"([A-Za-z]:\\[^\s]+|\.{0,2}[\\/][^\s]+|[^\s]+\.[A-Za-z0-9]{1,12})",
         re.IGNORECASE,
     )
-    _QUOTED_PATH_RE = re.compile(r'["\']([^"\']+\.(py|txt|md|json|pdf|docx|csv|yaml|yml|toml))["\']', re.IGNORECASE)
+    _QUOTED_PATH_RE = re.compile(r'["\']([^"\']+\.[A-Za-z0-9]{1,12})["\']', re.IGNORECASE)
 
     def __init__(self, config: AppConfig) -> None:
         self.config = config
@@ -150,7 +150,7 @@ class OfflineAssistant:
 
                 if on_status:
                     on_status("Running local tools")
-                tool_results = [self.tools.execute(call) for call in turn_data.tool_calls[:3]]
+                tool_results.extend(self.tools.execute(call) for call in turn_data.tool_calls[:3])
 
             failure_message = self._build_task_failure_message(model_name, request_flags, tool_results, turn_data)
             if failure_message:
@@ -258,6 +258,23 @@ class OfflineAssistant:
             "open url": "explicit_url_request",
             "search web": "explicit_url_request",
             "search internet": "explicit_url_request",
+            "run command": "terminal_request",
+            "execute command": "terminal_request",
+            "run tests": "terminal_request",
+            "run test": "terminal_request",
+            "compile ": "terminal_request",
+            "build ": "terminal_request",
+            "check compiler": "terminal_request",
+            "compiler version": "terminal_request",
+            "python version": "terminal_request",
+            "version of python": "terminal_request",
+            "which compiler": "terminal_request",
+            "compiler installed": "terminal_request",
+            "compiler availability": "terminal_request",
+            "terminal command": "terminal_request",
+            "install dependencies": "terminal_request",
+            "delete ": "terminal_request",
+            "remove ": "terminal_request",
         }
         for phrase, signal in explicit_keywords.items():
             if phrase in lowered:
@@ -275,8 +292,20 @@ class OfflineAssistant:
             "save ",
             "fetch ",
             "download ",
+            "execute ",
+            "compile ",
+            "build ",
+            "test ",
+            "run ",
+            "delete ",
+            "remove ",
+            "rename ",
         ]
-        if any(word in lowered for word in action_words) and ("url_present" in signals or "file_path_present" in signals):
+        if any(word in lowered for word in action_words) and (
+            "url_present" in signals or "file_path_present" in signals or any(
+                keyword in lowered for keyword in ["code", "program", "compiler", "test", "project", "command"]
+            )
+        ):
             signals.append("action_plus_target")
 
         return sorted(set(signals))

@@ -5,7 +5,7 @@ $buildRoot = Join-Path $projectRoot ".venv-build"
 $pythonCommand = Get-Command py -ErrorAction SilentlyContinue
 if ($pythonCommand) {
     $pythonArgs = @("-3")
-    & py -3 --version
+    & py -3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)"
     if ($LASTEXITCODE -ne 0) {
         throw "Python 3.10 or newer is required to build DexCode."
     }
@@ -18,7 +18,7 @@ else {
     }
     $pythonArgs = @()
     $python = $pythonCommand.Source
-    & $python --version
+    & $python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)"
     if ($LASTEXITCODE -ne 0) {
         throw "Could not run Python."
     }
@@ -62,11 +62,19 @@ New-Item -ItemType Directory -Force -Path $specPath, $workPath, $distPath | Out-
     --workpath $workPath `
     --distpath $distPath `
     --add-data "$resources;offline_assistant/resources" `
+    --collect-all prompt_toolkit `
+    --collect-all wcwidth `
     --collect-all pypdf `
     --collect-all docx `
     (Join-Path $projectRoot "main.py")
 if ($LASTEXITCODE -ne 0) {
     throw "PyInstaller failed to build dist\dexcode.exe."
+}
+
+$executable = Join-Path $distPath "dexcode.exe"
+& $executable --version
+if ($LASTEXITCODE -ne 0) {
+    throw "The built dist\dexcode.exe failed its version check."
 }
 
 Write-Host "Built: $(Join-Path $distPath 'dexcode.exe')"

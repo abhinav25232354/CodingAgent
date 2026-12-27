@@ -13,7 +13,9 @@ license-files = ["LICENSE"]
 authors = [
   { name = "OpenAI Codex" }
 ]
-dependencies = []
+dependencies = [
+  "prompt_toolkit>=3.0.43",
+]
 
 [project.optional-dependencies]
 docs = [
@@ -25,8 +27,8 @@ installer = [
 ]
 
 [project.scripts]
-dexcode = "offline_assistant.cli:main"
-offline-assistant = "offline_assistant.cli:main"
+dexcode = "offline_assistant.entrypoint:main"
+offline-assistant = "offline_assistant.entrypoint:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
