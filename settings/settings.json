@@ -1,8 +1,8 @@
 {
   "assistant": {
-    "name": "LocalForge",
+    "name": "dexcode",
     "max_turns": 8,
-    "stream": false,
+    "stream": true,
     "temperature": 0.2,
     "context_window_chars": 24000,
     "backup_on_write": true
