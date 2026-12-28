@@ -46,8 +46,8 @@ Follow these steps to set up the project on your machine.
 ### 1. Clone the project
 
 ```bash
-git clone https://github.com/abhinav25232354/CodingAgent.git
-cd CodingAgent
+git clone https://github.com/abhinav25232354/DexCode.git
+cd DexCode
 ```
 
 ### 2. Create a virtual environment
@@ -348,7 +348,7 @@ repository checkout:
 ```bash
 mkdir -p ~/projects
 cd ~/projects
-git clone https://github.com/abhinav25232354/CodingAgent.git
+git clone https://github.com/abhinav25232354/DexCode.git
 cd CodingAgent
 pipx install --editable '.[docs]'
 ```
