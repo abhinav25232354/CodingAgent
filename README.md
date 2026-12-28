@@ -1,4 +1,11 @@
-# DexCode
+```text
+██████╗ ███████╗██╗  ██╗ ██████╗ ██████╗ ██████╗ ███████╗
+██╔══██╗██╔════╝╚██╗██╔╝██╔════╝██╔═══██╗██╔══██╗██╔════╝
+██║  ██║█████╗   ╚███╔╝ ██║     ██║   ██║██║  ██║█████╗
+██║  ██║██╔══╝   ██╔██╗ ██║     ██║   ██║██║  ██║██╔══╝
+██████╔╝███████╗██╔╝ ██╗╚██████╗╚██████╔╝██████╔╝███████╗
+╚═════╝ ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝
+```
 
 DexCode is a local coding assistant powered by Ollama. Its Python package and
 installers keep the agent separate from the project workspace where you run it.
